@@ -23,8 +23,9 @@ export const getSession = cache(async (): Promise<Session | null> => {
   let user: { id: string; email: string | null } | null = null;
   if (backend === "demo") {
     const jar = await cookies();
-    const userId = unsign(jar.get(DEMO_COOKIE)?.value);
-    if (userId && /^[0-9a-f-]{36}$/.test(userId)) {
+    // cookie value: "<userId>:<expiresEpochSeconds>" signed with HMAC
+    const [userId, exp] = (unsign(jar.get(DEMO_COOKIE)?.value) ?? "").split(":");
+    if (userId && /^[0-9a-f-]{36}$/.test(userId) && Number(exp) > Date.now() / 1000) {
       const rows = await query<{ email: string }>({ role: "service" }, "select email from auth.users where id = $1", [userId]);
       if (rows[0]) user = { id: userId, email: rows[0].email };
     }
