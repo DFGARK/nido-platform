@@ -37,6 +37,8 @@ const MSG: Record<string, string> = {
   invalid_code: "El código solo puede tener letras, números y guiones (4 a 30).",
   consent_required: "Para publicar un testimonio confirma que la persona dio su autorización.",
   invalid_link: "El enlace debe empezar con / o https://.",
+  window_order: "La hora de inicio debe ser anterior a la de cierre.",
+  hard_below_total: "El límite de seguridad no puede ser menor que la capacidad normal.",
   booking_type_inactive: "Ese tipo de reserva está inactivo.",
 };
 export function staffError(code?: string): string {
