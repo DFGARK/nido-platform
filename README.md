@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NIDO Playroom & Coffee — plataforma web
 
-## Getting Started
+Sitio público bilingüe (español / inglés) y sistema de operación interna para NIDO: playroom, cafetería,
+reservaciones, pedidos por QR en mesa, cumpleaños y eventos, cocina, servicio, recepción, caja y la
+administración "Nido Business".
 
-First, run the development server:
+> **Estado:** demostración funcional completa con datos ficticios. No está conectada a un Supabase real ni
+> desplegada en producción. Ver [docs/PROGRESS.md](docs/PROGRESS.md) y [docs/pending-decisions.md](docs/pending-decisions.md).
+
+## Qué incluye
+
+| Área | Rutas |
+| --- | --- |
+| Sitio público (ES/EN) | `/es`, `/en`: inicio, playroom, menú, reservaciones (calendario con cupo real), cumpleaños (cotizador), eventos y talleres, nosotros, contacto, privacidad, términos |
+| Pedido en mesa (QR) | `/es/mesa/<token>`: menú, carrito, pedido con precios calculados en servidor, llamar al mesero, pedir la cuenta |
+| Cocina | `/kitchen`: pedidos por estación en tiempo real |
+| Servicio | `/service`: mesas, sesiones, solicitudes, entrega |
+| Recepción | `/reception`: llegadas, ingresos presenciales, ocupación del playroom, salidas |
+| Caja (POS) | `/pos`: apertura y cierre de caja, cobros mixtos y parciales, venta de mostrador, anulaciones y devoluciones |
+| Administración | `/admin`: panel, pedidos, mesas y QR, menú, reservaciones, eventos, inventario, clientes, promociones, reportes con CSV, contenido del sitio, configuración, personal y roles, auditoría, notificaciones |
+
+## Tecnologías
+
+- Next.js 16 (App Router, Server Actions) + React 19 + TypeScript estricto
+- Tailwind CSS v4, next-intl (rutas `/es` y `/en`), Zod para validación
+- PostgreSQL con migraciones SQL propias (`supabase/migrations`), Row Level Security y funciones `security definer`
+- Supabase Auth en producción; PGlite (PostgreSQL embebido) en modo demostración
+- Tiempo real con `LISTEN/NOTIFY` de PostgreSQL y Server-Sent Events
+- Vitest (unitarias e integración) y Playwright (e2e)
+
+## Requisitos
+
+- Node.js 20 o superior y pnpm 10 (`corepack enable`)
+- Opcional: PostgreSQL 16 para las pruebas de concurrencia
+- Opcional: Google Chrome o los navegadores de Playwright para las pruebas e2e
+
+## Instalación
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local   # el valor por defecto ya usa el modo demostración
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000/es. La primera vez se crea la base de demostración en `.data/pglite`
+(migraciones + datos ficticios), lo que tarda unos segundos.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Modo demostración
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Con `NEXT_PUBLIC_DEMO_MODE=true`:
 
-## Learn More
+- Todos los datos son ficticios y se identifican como tales (aviso en el sitio, prefijo "Demo" en nombres).
+  Los teléfonos, dirección, horarios y precios reales del negocio **no** están cargados.
+- En `/login` aparecen botones para entrar con cada rol de prueba: Propietario, Administrador, Cocina,
+  Mesero, Caja, Recepción y Editor de contenido.
+- Las invitaciones de personal por correo están desactivadas.
+- Para reiniciar los datos: detén el servidor y borra `.data/pglite`.
+- El modo demostración se rechaza al arrancar si `NIDO_ENV=production`.
 
-To learn more about Next.js, take a look at the following resources:
+## Variables de entorno
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Todas están documentadas en [.env.example](.env.example) y en [docs/configuration.md](docs/configuration.md).
+Las claves secretas (`DATABASE_URL`, `SUPABASE_SECRET_KEY`, `NIDO_SESSION_SECRET`, `CRON_SECRET`) solo se
+leen en el servidor y nunca llevan el prefijo `NEXT_PUBLIC_`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Comandos
 
-## Deploy on Vercel
+| Comando | Qué hace |
+| --- | --- |
+| `pnpm dev` | Servidor de desarrollo |
+| `pnpm build` / `pnpm start` | Build de producción y servidor |
+| `pnpm lint` | ESLint |
+| `pnpm typecheck` | Comprobación de TypeScript |
+| `pnpm test` | Pruebas unitarias y de integración (PGlite) |
+| `pnpm test:e2e` | Pruebas end-to-end con Playwright |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Las pruebas de concurrencia necesitan PostgreSQL: `TEST_DATABASE_URL=postgresql://postgres@localhost:5432/postgres pnpm test`.
+Ver [docs/testing.md](docs/testing.md).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Configuración del negocio
+
+Desde `/admin/settings` (rol Propietario): datos y contacto, políticas del playroom, horarios y cierres,
+capacidad y tarifas, operación de pedidos y módulos opcionales. Ver [docs/user-guide.md](docs/user-guide.md).
+
+## Despliegue
+
+No se ha desplegado. Los pasos para conectar Supabase, aplicar migraciones, crear el primer propietario y
+publicar están en [docs/deployment.md](docs/deployment.md). Requiere autorización expresa del propietario.
+
+## Documentación
+
+- [Arquitectura](docs/architecture.md)
+- [Base de datos](docs/database.md)
+- [Seguridad y permisos](docs/security.md)
+- [Configuración](docs/configuration.md)
+- [Despliegue](docs/deployment.md)
+- [Manual administrativo](docs/user-guide.md)
+- [Pruebas](docs/testing.md)
+- [Avance](docs/PROGRESS.md)
+- [Decisiones pendientes](docs/pending-decisions.md)
