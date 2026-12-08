@@ -22,3 +22,6 @@ export const SOURCE_LABEL: Record<string, string> = { qr: "QR", staff: "Mesero",
 export function party(children: number, adults: number): string {
   return `${children} ${children === 1 ? "niño" : "niños"} · ${adults} ${adults === 1 ? "adulto" : "adultos"}`;
 }
+
+export const INV_KIND: Record<string, string> = { purchase: "Compra", consumption: "Consumo", adjustment: "Ajuste", waste: "Merma", return: "Devolución", transfer: "Traslado", correction: "Corrección" };
+export const UNIT_LABEL: Record<string, string> = { g: "g", kg: "kg", ml: "ml", l: "l", unit: "unid.", oz: "oz", lb: "lb" };

@@ -31,6 +31,8 @@ const MSG: Record<string, string> = {
   refund_exceeds_paid: "El reembolso supera lo pagado.",
   invalid_amount: "Monto inválido.",
   end_before_start: "La fecha final debe ser posterior a la inicial.",
+  insufficient_stock: "No hay existencia suficiente para esa salida.",
+  invalid_quantity: "La cantidad no puede ser cero.",
   booking_type_inactive: "Ese tipo de reserva está inactivo.",
 };
 export function staffError(code?: string): string {
