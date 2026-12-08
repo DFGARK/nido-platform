@@ -20,6 +20,7 @@ export function toAppError(e: unknown): AppError {
   if (pe?.code === "P0002") return new AppError(msg || "not_found", pe.detail, 404);
   if (pe?.code === "P0001" || pe?.code === "22023") return new AppError(msg, pe.detail, pe.code === "P0001" ? 409 : 400);
   if (pe?.code === "23505") return new AppError("duplicate", pe.detail, 409);
+  if (pe?.code === "23503") return new AppError("in_use", pe.detail, 409);
   if (pe?.code === "23514" || pe?.code === "23502" || pe?.code === "22P02") return new AppError("invalid_input", undefined, 400);
   console.error("[db] unexpected error", e);
   return new AppError("unexpected_error", undefined, 500);
