@@ -12,7 +12,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <>
       {(business.is_demo || env.demoMode) && <DemoBanner />}
       <SiteHeader showEvents={showEvents} />
-      <main id="main">{children}</main>
+      <main id="main" className="flex-1">{children}</main>
       <SiteFooter settings={settings} hours={hours} showEvents={showEvents} />
       <RevealOnScroll />
     </>

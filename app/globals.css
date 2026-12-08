@@ -126,8 +126,10 @@ body {
 
 /* scroll reveal (progressive enhancement; content is visible without JS) */
 .reveal { opacity: 1; }
-.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
-.js .reveal.is-visible { opacity: 1; transform: none; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+}
 
 .live-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 
@@ -143,7 +145,6 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .js .reveal { opacity: 1; transform: none; }
 }
 
 @media print {

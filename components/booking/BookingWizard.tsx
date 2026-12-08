@@ -73,7 +73,8 @@ export function BookingWizard({ types, whatsapp, cancellationPolicy, bookingTerm
 
   const stepNames = [t("stepType"), t("stepDate"), t("stepTime"), t("stepGuests"), t("stepContact"), t("stepSummary")];
 
-  useEffect(() => { headingRef.current?.focus(); }, [step]);
+  const prevStep = useRef(0);
+  useEffect(() => { if (prevStep.current !== step) { prevStep.current = step; headingRef.current?.focus(); } }, [step]);
 
   // Month availability: fetched when the date step is visible; stale data is ignored via the key.
   const monthKey = `${typeKey}|${month}|${minutes}`;

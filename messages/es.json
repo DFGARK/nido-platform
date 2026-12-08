@@ -416,6 +416,15 @@
     "required": "Este campo es obligatorio.",
     "notFoundTitle": "No encontramos esta página",
     "notFoundBody": "Puede que el enlace haya cambiado. Vuelve al inicio o revisa el menú.",
-    "goHome": "Volver al inicio"
+    "goHome": "Volver al inicio",
+    "invalid_guests": "Revisa el número de invitados.",
+    "package_not_found": "Ese paquete ya no está disponible.",
+    "extra_not_found": "Uno de los adicionales ya no está disponible.",
+    "event_not_available": "Esta actividad ya no está disponible.",
+    "workshops_disabled": "Las inscripciones en línea no están disponibles.",
+    "invalid_spots": "Revisa el número de lugares.",
+    "contact_form_disabled": "El formulario no está disponible. Escríbenos por WhatsApp.",
+    "invalid_message": "Escribe un mensaje un poco más largo.",
+    "invalid_input": "Revisa los datos marcados."
   }
 }
