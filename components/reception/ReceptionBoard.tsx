@@ -6,7 +6,7 @@ import { NidoMark } from "@/components/branding/Logo";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { LiveDot } from "@/components/staff/LiveDot";
-import { RES_LABEL } from "@/components/staff/labels";
+import { party, RES_LABEL } from "@/components/staff/labels";
 import { useLive } from "@/components/staff/useLive";
 import { useNow } from "@/components/staff/useNow";
 import { useReason } from "@/components/staff/useReason";
@@ -122,7 +122,7 @@ export function ReceptionBoard({ initial, staffName, isDemo, canOverride, canMan
                     <Badge tone={RES_LABEL[r.status]?.[1]} dot>{RES_LABEL[r.status]?.[0] ?? r.status}</Badge>
                     <span className="ml-auto text-xs text-muted">{r.code}</span>
                   </div>
-                  <p className="mt-1 text-sm text-muted">{tx(r.type_name, "es")} · {r.children} niños · {r.adults} adultos · hasta {fmtTime(r.end_at, "es")}</p>
+                  <p className="mt-1 text-sm text-muted">{tx(r.type_name, "es")} · {party(r.children, r.adults)} · hasta {fmtTime(r.end_at, "es")}</p>
                   {r.notes && <p className="mt-1 text-sm">“{r.notes}”</p>}
                   <div className="mt-3 flex flex-wrap gap-2">
                     {r.status === "pending" && canManage && <>
@@ -164,7 +164,7 @@ function VisitRow({ v, now, pending, onExtend, onCheckout }: { v: Visit; now: nu
     <li className="flex flex-wrap items-center gap-3 py-3">
       <span className="min-w-0 flex-1">
         <span className="block font-medium">{v.label}{v.reservation_code && <span className="ml-2 text-xs text-muted">{v.reservation_code}</span>}{v.over_capacity_override && <span className="ml-2 text-xs text-danger">sobrecupo</span>}</span>
-        <span className="text-sm text-muted">{v.children} niños · {v.adults} adultos · entró {fmtTime(v.checked_in_at, "es")}</span>
+        <span className="text-sm text-muted">{party(v.children, v.adults)} · entró {fmtTime(v.checked_in_at, "es")}</span>
       </span>
       <span className={cn("rounded-full px-3 py-1 text-sm font-semibold tabular-nums", left === null ? "bg-surface-muted" : left < 0 ? "bg-danger text-warm-white" : left <= 10 ? "bg-honey" : "bg-sage/30")}>
         {left === null ? "Tiempo libre" : left < 0 ? `+${-left} min excedido` : `${left} min`}

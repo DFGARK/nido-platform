@@ -32,3 +32,7 @@ export const WEEKDAYS: Record<"es" | "en", string[]> = {
   es: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
   en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
 };
+/** "HH:MM" (24h) of an instant in the business time zone. */
+export function localHHMM(d: string | Date): string {
+  return new Intl.DateTimeFormat("en-GB", { timeZone: BUSINESS_TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(d));
+}

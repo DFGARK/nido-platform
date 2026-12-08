@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
-import { RES_LABEL } from "@/components/staff/labels";
+import { party, RES_LABEL } from "@/components/staff/labels";
 import { Card, Empty, PageHeader, Stat } from "@/components/staff/ui";
 import { dashboard } from "@/features/admin/dashboard";
 import { dbContext, requireStaff } from "@/lib/auth/session";
@@ -34,7 +34,7 @@ export default async function AdminHome() {
                 {d.res.map((r) => (
                   <li key={r.id} className="flex flex-wrap items-center gap-3 py-3">
                     <span className="w-20 font-medium tabular-nums">{fmtTime(r.start_at, "es")}</span>
-                    <span className="min-w-0 flex-1"><span className="block font-medium">{r.contact_name}</span><span className="text-sm text-muted">{tx(r.type_name, "es")} · {r.children} niños · {r.adults} adultos · {r.code}</span></span>
+                    <span className="min-w-0 flex-1"><span className="block font-medium">{r.contact_name}</span><span className="text-sm text-muted">{tx(r.type_name, "es")} · {party(r.children, r.adults)} · {r.code}</span></span>
                     <Badge tone={RES_LABEL[r.status]?.[1]} dot>{RES_LABEL[r.status]?.[0] ?? r.status}</Badge>
                   </li>
                 ))}

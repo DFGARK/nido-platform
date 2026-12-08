@@ -17,3 +17,8 @@ export const EVENT_LABEL: Record<string, [string, Tone]> = {
   confirmed: ["Confirmado", "success"], in_preparation: ["En preparación", "honey"], done: ["Realizado", "sage"], cancelled: ["Cancelado", "neutral"],
 };
 export const SOURCE_LABEL: Record<string, string> = { qr: "QR", staff: "Mesero", pos: "Caja", web: "Web", phone: "Teléfono", whatsapp: "WhatsApp", walk_in: "Sin cita" };
+
+/** "1 niño · 2 adultos" with correct Spanish plurals. */
+export function party(children: number, adults: number): string {
+  return `${children} ${children === 1 ? "niño" : "niños"} · ${adults} ${adults === 1 ? "adulto" : "adultos"}`;
+}
