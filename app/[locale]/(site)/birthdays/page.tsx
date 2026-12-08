@@ -85,7 +85,7 @@ export default async function BirthdaysPage({ params }: PageProps<"/[locale]/bir
         {packages.length > 1 && (
           <div className="mt-16">
             <h3 className="font-display text-2xl">{t("compareTitle")}</h3>
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+            <div className="mt-4 overflow-x-auto rounded-2xl border border-line" role="region" tabIndex={0} aria-label={t("compareTitle")}>
               <table className="w-full min-w-[560px] text-left text-sm">
                 <thead className="bg-surface-muted"><tr><th scope="col" className="p-3"><span className="sr-only">{t("package")}</span></th>
                   {packages.map((p) => <th key={p.id} scope="col" className="p-3 font-display text-base">{tx(p.name, loc)}</th>)}</tr></thead>

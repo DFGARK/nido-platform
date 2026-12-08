@@ -22,7 +22,7 @@
   --surface: var(--nido-warm-white);
   --surface-muted: #f3ede2;
   --text: var(--nido-ink);
-  --text-muted: #6b6359; /* darker than ink-soft for AA contrast on cream */
+  --text-muted: #5f5850; /* darker than ink-soft for AA contrast on cream */
   --border: #e6dccb;
   --border-strong: var(--nido-sand);
   --primary: var(--nido-forest);
@@ -30,7 +30,7 @@
   --primary-contrast: #fffcf7;
   --accent: var(--nido-honey);
   --success: #3f6b45;
-  --warning: #9a6a12;
+  --warning: #8a5d0c; /* AA on cream, white and the demo badge */
   --danger: #a3403a;
   --info: #3d5a73;
   --focus: #2f4a8a;

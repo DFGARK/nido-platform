@@ -112,7 +112,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
             <p className="reveal text-lg text-warm-white/75 md:col-span-5 md:col-start-8">{t("enjoyBody")}</p>
           </div>
-          <h3 className="reveal mt-14 text-sm font-medium uppercase tracking-[0.2em] text-warm-white/60">{t("enjoyFeatured")}</h3>
+          <h3 className="reveal mt-14 text-sm font-medium uppercase tracking-[0.2em] text-warm-white/85">{t("enjoyFeatured")}</h3>
           <ul className="no-scrollbar -mx-5 mt-5 flex snap-x gap-5 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
             {featured.map((p, i) => (
               <li key={p.id} className="reveal w-60 shrink-0 snap-start md:w-auto" style={{ transitionDelay: `${i * 60}ms` }}>

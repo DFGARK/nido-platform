@@ -72,7 +72,7 @@ export function StaffManager({ members, roles, perms, me, isOwner, canInvite }: 
                 <fieldset className="text-sm sm:col-span-2" disabled={!isOwner}><legend>Roles {!isOwner && "(solo el propietario los cambia)"}</legend>
                   <div className="mt-1 flex flex-wrap gap-3">{assignable.map((r) => <label key={r.key} className="flex items-center gap-1.5"><input type="checkbox" name="role" value={r.key} defaultChecked={m.roles.includes(r.key)} />{r.name}</label>)}</div></fieldset>
                 <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked={m.active} />Activo</label>
-                <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="mfa" defaultChecked={m.mfa_required} />Exigir verificación en dos pasos</label>
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="mfa" defaultChecked={m.mfa_required} />Exigir verificación en dos pasos <span className="text-xs text-muted">(se aplicará al conectar Supabase; aún no se exige)</span></label>
                 <div className="flex gap-2 sm:col-span-3"><Button type="submit" size="sm" loading={pending}>Guardar</Button><Button type="button" size="sm" variant="ghost" onClick={() => setEdit(null)}>Cancelar</Button></div>
               </form>
             </td></tr>

@@ -30,13 +30,13 @@ export async function ContactBlock({ settings, hours }: { settings: PublicSettin
               ) : <span className="text-muted">{tc("notConfigured")}</span>}
             </dd>
           </div>
-          <div className="flex flex-wrap gap-3 pt-2">
+        </dl>
+        <div className="mt-6 flex flex-wrap gap-3 pt-2">
             {wa ? <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("primary")}>{t("writeUs")} · WhatsApp</a>
               : <span className="text-sm text-muted">{t("whatsapp")}: {tc("notConfigured")}</span>}
             {settings.social.instagram && <a href={settings.social.instagram} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary")}>Instagram</a>}
             {mapsUrl && <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={buttonClass("ghost")}>{t("directions")} →</a>}
-          </div>
-        </dl>
+        </div>
       </div>
       <div className="relative min-h-64 bg-sage/20">
         {settings.contact.maps_url ? (

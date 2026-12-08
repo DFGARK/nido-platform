@@ -25,7 +25,7 @@ async function init(): Promise<Driver> {
   if (!env.demoMode) {
     throw new Error("No DATABASE_URL configured. Set NEXT_PUBLIC_DEMO_MODE=true to use the local demo database.");
   }
-  const d = await createPgliteDriver(path.resolve(process.cwd(), env.pgliteDir));
+  const d = await createPgliteDriver(path.resolve(/*turbopackIgnore: true*/ process.cwd(), env.pgliteDir));
   await migrate(d, { shim: true });
   await seedDemo(d);
   return d;

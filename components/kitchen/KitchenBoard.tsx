@@ -127,7 +127,6 @@ function ItemRow({ i, act }: { i: BoardItem; act: (fn: () => Promise<{ ok: boole
     <li>
       <button disabled={!next} onClick={() => next && act(() => setItemStatus({ itemId: i.id, status: next }))}
         onContextMenu={(e) => { e.preventDefault(); if (i.status !== "pending") act(() => setItemStatus({ itemId: i.id, status: "pending" })); }}
-        aria-label={`${i.quantity} ${tx(i.name, "es")}: ${ITEM_LABEL[i.status]}${next ? `. Cambiar a ${ITEM_LABEL[next]}` : ""}`}
         className={cn("flex w-full items-start gap-3 rounded-xl px-3 py-2 text-left transition-colors",
           i.status === "ready" ? "bg-sage/25 line-through decoration-forest/50" : i.status === "preparing" ? "bg-honey/30" : "hover:bg-surface-muted")}>
         <span className="font-display text-xl tabular-nums">{i.quantity}×</span>
@@ -137,6 +136,7 @@ function ItemRow({ i, act }: { i: BoardItem; act: (fn: () => Promise<{ ok: boole
           {i.notes && <span className="block text-sm font-medium text-danger">“{i.notes}”</span>}
         </span>
         <span className="text-xs text-muted">{ITEM_LABEL[i.status]}</span>
+        {next && <span className="sr-only">. Cambiar a {ITEM_LABEL[next]}</span>}
       </button>
     </li>
   );

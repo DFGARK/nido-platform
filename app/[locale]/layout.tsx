@@ -10,6 +10,10 @@ import "../globals.css";
 
 export const viewport: Viewport = { themeColor: "#faf6ef", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
+// Public pages read live data (menu, hours, availability, CMS content published from the admin),
+// so they render per request instead of at build time.
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

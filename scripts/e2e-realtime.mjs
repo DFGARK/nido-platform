@@ -5,7 +5,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const staff = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
 await staff.goto(base + "/login"); await staff.getByRole("button", { name: /Cocina/ }).click(); await staff.waitForURL(/kitchen/);
 await staff.getByText("En vivo").waitFor();
-const before = await staff.locator("li", { hasText: /^Mesa/ }).count();
+await staff.locator("li", { hasText: /^Mesa/ }).count();
 const guest = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
 await guest.goto(`${base}/es/mesa/${token}`, { waitUntil: "networkidle" });
 if (code) await guest.getByLabel(/Código de mesa/).fill(code);

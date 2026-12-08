@@ -5,7 +5,8 @@ const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${port}`;
 
 /**
  * End-to-end tests against the demo app (PGlite, fictitious data).
- * By default Playwright starts its own dev server on a separate demo database (.data/pglite-e2e).
+ * By default Playwright builds the app and starts a production server on a separate demo database
+ * (.data/pglite-e2e), so it can run while `pnpm dev` is open (Next allows one dev server per folder).
  * Set E2E_BASE_URL to test an already running server instead. CHROME_PATH uses an installed Chrome.
  */
 export default defineConfig({
@@ -28,9 +29,9 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: `npx next dev -p ${port}`,
+        command: `npx next build && npx next start -p ${port}`,
         url: `${baseURL}/es`,
-        timeout: 240_000,
+        timeout: 400_000,
         reuseExistingServer: !process.env.CI,
         env: { NEXT_PUBLIC_DEMO_MODE: "true", NIDO_ENV: "local", NIDO_PGLITE_DIR: ".data/pglite-e2e", NEXT_PUBLIC_SITE_URL: baseURL },
       },

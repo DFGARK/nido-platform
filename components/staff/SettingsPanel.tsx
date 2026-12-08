@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card, Table, td } from "@/components/staff/ui";
+import { Card } from "@/components/staff/ui";
 import { staffError } from "@/components/staff/errors";
 import { addSpecialHours, deleteSpecialHours, saveBookingType, saveCapacity, saveHours, saveRate, saveSetting, setFlag } from "@/features/admin/settings-actions";
 import type { settingsData } from "@/features/admin/settings";

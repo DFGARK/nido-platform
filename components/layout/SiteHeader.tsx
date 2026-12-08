@@ -50,8 +50,9 @@ export function SiteHeader({ showEvents }: { showEvents: boolean }) {
     <header className={cn("sticky top-0 z-40 transition-[background,box-shadow] duration-300",
       scrolled || open ? "bg-cream/92 shadow-[0_1px_0_var(--border)] backdrop-blur-md" : "bg-transparent")}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 lg:h-[4.5rem] lg:px-8">
-        <Link href="/" aria-label="NIDO Playroom & Coffee — inicio" className="rounded-lg">
+        <Link href="/" className="rounded-lg">
           <NidoLogo />
+          <span className="sr-only"> — {t("home")}</span>
         </Link>
 
         <nav aria-label={t("main")} className="hidden lg:block">
@@ -70,10 +71,11 @@ export function SiteHeader({ showEvents }: { showEvents: boolean }) {
 
         <div className="flex items-center gap-2">
           <Link href={pathname} locale={other} className="hidden rounded-full px-3 py-2 text-sm font-medium text-muted hover:text-text sm:inline-flex"
-            aria-label={`${tc("language")}: ${tc("switchTo")}`} hrefLang={other}>
-            <span aria-hidden="true" className={cn(locale === "es" && "text-text")}>ES</span>
+            hrefLang={other}>
+            <span className={cn(locale === "es" && "text-text")}>ES</span>
             <span aria-hidden="true" className="mx-1 text-line-strong">/</span>
-            <span aria-hidden="true" className={cn(locale === "en" && "text-text")}>EN</span>
+            <span className={cn(locale === "en" && "text-text")}>EN</span>
+            <span className="sr-only"> — {tc("language")}: {tc("switchTo")}</span>
           </Link>
           <Link href="/reservations" className={buttonClass("primary", "sm", "hidden sm:inline-flex")}>{t("book")}</Link>
           <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-muted lg:hidden"

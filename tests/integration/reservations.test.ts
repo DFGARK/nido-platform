@@ -37,6 +37,21 @@ describe("reservations without overbooking", () => {
     await leaveSpots(db, 0, slot.remaining);
   });
 
+  it("expired holds stop counting and can be swept", async () => {
+    const slot = await freePlayroomSlot(db);
+    await leaveSpots(db, slot.remaining, 1);
+    const r = await reserve(slot.start, 1);
+    expect((await pgError(reserve(slot.start, 1))).message).toBe("capacity_exceeded");
+    await as(db.driver, service, (tx) => tx.query("update public.reservations set hold_expires_at = now() - interval '1 minute' where id = $1", [r.reservation_id]));
+    expect((await reserve(slot.start, 1)).status).toBe("pending");
+    const n = await as(db.driver, service, async (tx) => (await tx.query<{ n: number }>("select public.expire_reservation_holds() as n")).rows[0].n);
+    expect(n).toBeGreaterThanOrEqual(1);
+    const st = await as(db.driver, service, async (tx) => (await tx.query<{ status: string }>("select status from public.reservations where id = $1", [r.reservation_id])).rows[0].status);
+    expect(st).toBe("expired");
+    expect((await pgError(as(db.driver, anon, (tx) => tx.query("select public.expire_reservation_holds()")))).code).toBe("42501");
+    await leaveSpots(db, 0, slot.remaining);
+  });
+
   it("a staff block closes the slot to the public", async () => {
     const slot = await freePlayroomSlot(db);
     const resource = await as(db.driver, service, async (tx) =>
