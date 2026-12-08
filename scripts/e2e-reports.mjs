@@ -1,0 +1,15 @@
+import { chromium } from "@playwright/test";
+const base = "http://localhost:3000";
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const page = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errors = []; page.on("pageerror", (e) => errors.push(String(e))); page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+await page.goto(base + "/login", { waitUntil: "networkidle" });
+await page.getByRole("button", { name: /Propietario/ }).first().click();
+await page.waitForURL((u) => !u.pathname.startsWith("/login"));
+await page.goto(base + "/admin/reports", { waitUntil: "networkidle" });
+await page.screenshot({ path: "/tmp/shots/reports.png", fullPage: true });
+const href = await page.getByRole("link", { name: "CSV ventas" }).getAttribute("href");
+const r = await page.request.get(base + href); console.log("csv", r.status(), r.headers()["content-type"]); console.log((await r.text()).slice(0, 300));
+await page.goto(base + "/admin/customers", { waitUntil: "networkidle" }); console.log("customers rows", await page.locator("tbody tr").count());
+const anon = await b.newContext(); const a = await anon.request.get(base + href); console.log("anon csv", a.status());
+console.log(errors.length ? errors.join("\n") : "no errors"); await b.close();
