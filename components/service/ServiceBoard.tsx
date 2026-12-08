@@ -9,6 +9,7 @@ import { LiveDot } from "@/components/staff/LiveDot";
 import { ORDER_LABEL } from "@/components/staff/labels";
 import { useLive } from "@/components/staff/useLive";
 import { elapsedLabel, useNow } from "@/components/staff/useNow";
+import { useReason } from "@/components/staff/useReason";
 import { cn } from "@/lib/cn";
 import { formatQ } from "@/lib/currency";
 import { tx } from "@/lib/i18n/text";
@@ -30,6 +31,7 @@ export function ServiceBoard({ initial, staffName, isDemo, canManage, canPos }: 
   const [selected, setSelected] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const [ask, reasonDialog] = useReason();
   const now = useNow(20000);
   const reload = useCallback(async () => { const r = await loadService({}); if (r.ok) setData(r.data); }, []);
   const online = useLive(["orders", "tables", "service_requests"], reload);
@@ -47,6 +49,7 @@ export function ServiceBoard({ initial, staffName, isDemo, canManage, canPos }: 
 
   return (
     <div className="min-h-dvh bg-[#f3eee5]">
+      {reasonDialog}
       <header className="flex flex-wrap items-center gap-3 border-b border-line bg-surface px-4 py-3">
         <Link href="/admin" className="flex items-center gap-2"><NidoMark className="h-8 w-8" /><span className="font-display text-xl">Servicio</span></Link>
         {isDemo && <span className="rounded border border-dashed border-warning/60 bg-[#fbf1dc] px-1.5 text-xs font-semibold uppercase text-warning">Demo</span>}
@@ -85,7 +88,7 @@ export function ServiceBoard({ initial, staffName, isDemo, canManage, canPos }: 
 
         <aside className="space-y-4">
           {table ? (
-            <TablePanel table={table} orders={tableOrders} pending={pending} canManage={canManage} onClose={() => setSelected(null)} run={run} />
+            <TablePanel table={table} orders={tableOrders} pending={pending} canManage={canManage} onClose={() => setSelected(null)} run={run} ask={ask} />
           ) : (
             <>
               <Panel title="Solicitudes" count={data.requests.length}>
@@ -100,7 +103,7 @@ export function ServiceBoard({ initial, staffName, isDemo, canManage, canPos }: 
                 {approvals.length === 0 ? <p className="text-sm text-muted">Nada por aprobar.</p> : approvals.map((o) => (
                   <OrderMini key={o.id} o={o}>
                     <Button size="sm" onClick={() => run(() => orderAction({ orderId: o.id, action: "approve" }), `Pedido ${o.code} enviado a cocina.`)}>Aprobar</Button>
-                    <Button size="sm" variant="ghost" onClick={() => { const reason = prompt("Motivo del rechazo"); if (reason) run(() => orderAction({ orderId: o.id, action: "reject", reason })); }}>Rechazar</Button>
+                    <Button size="sm" variant="ghost" onClick={async () => { const reason = await ask(`Rechazar pedido ${o.code}`); if (reason) run(() => orderAction({ orderId: o.id, action: "reject", reason })); }}>Rechazar</Button>
                   </OrderMini>
                 ))}
               </Panel>
@@ -138,8 +141,8 @@ function OrderMini({ o, children }: { o: BoardOrder; children: React.ReactNode }
   );
 }
 
-function TablePanel({ table, orders, pending, canManage, onClose, run }: {
-  table: ServiceTable; orders: BoardOrder[]; pending: boolean; canManage: boolean; onClose: () => void;
+function TablePanel({ table, orders, pending, canManage, onClose, run, ask }: {
+  table: ServiceTable; orders: BoardOrder[]; pending: boolean; canManage: boolean; onClose: () => void; ask: (t: string, h?: string) => Promise<string | null>;
   run: (fn: () => Promise<{ ok: boolean; error?: string }>, ok?: string) => void;
 }) {
   const [guests, setGuests] = useState(2);
@@ -195,7 +198,7 @@ function TablePanel({ table, orders, pending, canManage, onClose, run }: {
           </ul>
           <Button className="w-full" variant="secondary" loading={pending} onClick={() => run(() => closeTable({ sessionId: s.id }), `Mesa ${table.label} cerrada.`)}>Cerrar mesa</Button>
           {canManage && (
-            <button className="w-full text-center text-xs text-danger underline" onClick={() => { const reason = prompt("Motivo para cerrar con pendientes (queda en auditoría)"); if (reason) run(() => closeTable({ sessionId: s.id, force: true, reason })); }}>
+            <button className="w-full text-center text-xs text-danger underline" onClick={async () => { const reason = await ask("Forzar cierre de mesa", "La mesa tiene pendientes. El motivo queda registrado en auditoría."); if (reason) run(() => closeTable({ sessionId: s.id, force: true, reason })); }}>
               Forzar cierre con pendientes
             </button>
           )}
