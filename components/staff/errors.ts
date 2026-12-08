@@ -39,6 +39,9 @@ const MSG: Record<string, string> = {
   invalid_link: "El enlace debe empezar con / o https://.",
   window_order: "La hora de inicio debe ser anterior a la de cierre.",
   hard_below_total: "El límite de seguridad no puede ser menor que la capacidad normal.",
+  cannot_change_own_roles: "No puedes cambiar tus propios roles ni desactivarte.",
+  invite_unavailable: "Las invitaciones se activan al conectar Supabase. En modo demostración usa las cuentas de prueba.",
+  invite_failed: "No se pudo enviar la invitación. Revisa el correo e intenta de nuevo.",
   booking_type_inactive: "Ese tipo de reserva está inactivo.",
 };
 export function staffError(code?: string): string {

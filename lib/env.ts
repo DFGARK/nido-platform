@@ -15,6 +15,8 @@ export const env = {
   databaseUrl: process.env.DATABASE_URL || undefined,
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL || undefined,
   supabasePublishableKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || undefined,
+  /** server-only secret key, used solely to send staff invitations (never NEXT_PUBLIC). */
+  supabaseSecretKey: process.env.SUPABASE_SECRET_KEY || undefined,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   businessSlug: process.env.NIDO_BUSINESS_SLUG || "nido",
   sessionSecret: process.env.NIDO_SESSION_SECRET || undefined,
