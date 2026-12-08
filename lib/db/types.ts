@@ -11,6 +11,8 @@ export interface Driver {
   exec(sql: string): Promise<void>;
   /** Subscribe to NOTIFY channel; returns an unsubscribe function. */
   listen(channel: string, cb: (payload: string) => void): Promise<() => Promise<void>>;
+  /** Closes connections (tests and scripts). */
+  close(): Promise<void>;
 }
 
 export type DbContext =

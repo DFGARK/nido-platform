@@ -18,6 +18,9 @@ export async function createPgliteDriver(dataDir: string): Promise<Driver> {
       const unsub = await db.listen(channel, cb);
       return async () => unsub();
     },
+    async close() {
+      await db.close();
+    },
   };
 }
 
@@ -33,6 +36,8 @@ export async function createPgDriver(connectionString: string): Promise<Driver> 
     max: Number(process.env.DATABASE_POOL_MAX ?? 5),
     ssl: /sslmode=require|supabase\.co|pooler\.supabase/.test(connectionString) ? { rejectUnauthorized: false } : undefined,
   });
+  // An idle connection dropped by the server (restart, failover) must not crash the process.
+  pool.on("error", (e) => console.error("[db] idle connection error", (e as { code?: string }).code ?? e.message));
   return {
     async transaction(fn) {
       const client = await pool.connect();
@@ -63,6 +68,9 @@ export async function createPgDriver(connectionString: string): Promise<Driver> 
         await client.query(`unlisten ${channel.replace(/[^a-z_]/g, "")}`).catch(() => {});
         client.release();
       };
+    },
+    async close() {
+      await pool.end();
     },
   };
 }
