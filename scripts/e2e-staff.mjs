@@ -8,6 +8,7 @@ page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 page.on("pageerror", (e) => errors.push(String(e)));
 await page.goto(base + "/login", { waitUntil: "networkidle" });
 await page.getByRole("button", { name: new RegExp(role) }).first().click();
+await page.waitForURL((u) => !u.pathname.startsWith("/login"));
 await page.waitForLoadState("networkidle");
 if (path) await page.goto(base + path, { waitUntil: "networkidle" });
 await page.waitForTimeout(800);
