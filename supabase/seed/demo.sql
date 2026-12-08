@@ -246,6 +246,9 @@ begin
       ((today + 12) + time '15:00') at time zone tz, ((today + 12) + time '18:00') at time zone tz,
       34, 18, 16, 'Familia Demo Ortega', '+502 5555 0101', 260000, 305000, 91500, '{party_room}', true);
   insert into public.event_inquiry_history(inquiry_id, to_status) select id, status from public.event_inquiries where business_id = bid;
+  -- link demo bookings to (demo) customer records so the CRM has history
+  update public.reservations set customer_id = app.upsert_customer(bid, contact_name, contact_phone, null, true) where business_id = bid;
+  update public.event_inquiries set customer_id = app.upsert_customer(bid, contact_name, contact_phone, null, true) where business_id = bid;
 
   -- workshops (demo) ------------------------------------------------------------
   insert into public.public_events(business_id, slug, title, description, starts_at, ends_at, price_cents, capacity, status, is_demo) values

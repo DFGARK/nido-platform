@@ -33,6 +33,8 @@ const MSG: Record<string, string> = {
   end_before_start: "La fecha final debe ser posterior a la inicial.",
   insufficient_stock: "No hay existencia suficiente para esa salida.",
   invalid_quantity: "La cantidad no puede ser cero.",
+  percent_over_100: "El porcentaje no puede pasar de 100.",
+  invalid_code: "El código solo puede tener letras, números y guiones (4 a 30).",
   booking_type_inactive: "Ese tipo de reserva está inactivo.",
 };
 export function staffError(code?: string): string {
