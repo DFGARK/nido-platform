@@ -1,0 +1,44 @@
+// Dev helper: event inquiry pipeline, payments, tasks, package and workshop editing.
+import { chromium } from "@playwright/test";
+const base = "http://localhost:3000";
+const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const errors = [];
+page.on("pageerror", (e) => errors.push(String(e)));
+page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+page.on("dialog", (d) => d.accept());
+const status = async () => (await page.getByRole("status").first().innerText()).trim();
+await page.goto(base + "/login", { waitUntil: "networkidle" });
+await page.getByRole("button", { name: /Propietario/ }).first().click();
+await page.waitForURL((u) => !u.pathname.startsWith("/login"));
+await page.goto(base + "/admin/events?when=all", { waitUntil: "networkidle" });
+await page.screenshot({ path: "/tmp/shots/events.png", fullPage: true });
+const first = page.locator("tbody a").first();
+console.log("inquiries:", await page.locator("tbody tr").count(), "first:", await first.innerText());
+await first.click(); await page.waitForLoadState("networkidle");
+await page.getByLabel("Total cotizado (Q)").fill("1500");
+await page.getByLabel("Anticipo requerido (Q)").fill("500");
+await page.getByRole("button", { name: "Guardar", exact: true }).click(); await page.waitForTimeout(1200); console.log("quote:", await status());
+const btn = page.getByRole("button", { name: "Marcar cotización enviada" });
+if (await btn.count()) { await btn.click(); await page.waitForTimeout(1200); console.log("transition:", await status()); }
+await page.getByLabel("Monto (Q)").fill("500");
+await page.getByRole("button", { name: "Registrar pago" }).click(); await page.waitForTimeout(1200); console.log("payment:", await status());
+await page.getByLabel("Nueva tarea").fill("Confirmar pastel");
+await page.getByRole("button", { name: "Agregar", exact: true }).click(); await page.waitForTimeout(1200); console.log("task:", await status());
+const conf = page.getByRole("button", { name: "Confirmar", exact: true });
+if (await conf.count()) { console.log("confirm enabled:", await conf.isEnabled()); if (await conf.isEnabled()) { await conf.click(); await page.waitForTimeout(1500); console.log("confirm:", await status()); } }
+await page.screenshot({ path: "/tmp/shots/event-detail.png", fullPage: true });
+await page.goto(base + "/admin/events/packages", { waitUntil: "networkidle" });
+await page.getByRole("button", { name: "Editar" }).first().click();
+await page.getByRole("button", { name: "Guardar paquete" }).click(); await page.waitForTimeout(1200); console.log("package:", await status());
+await page.screenshot({ path: "/tmp/shots/packages.png", fullPage: true });
+await page.goto(base + "/admin/events/workshops", { waitUntil: "networkidle" });
+await page.getByRole("button", { name: "Nuevo taller o evento" }).click();
+await page.getByLabel("Título (español) *").fill("Taller de prueba " + Date.now().toString(36));
+const d = new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10);
+await page.getByLabel("Día").fill(d);
+await page.getByLabel("Cupo").fill("12");
+await page.getByRole("button", { name: "Guardar", exact: true }).click(); await page.waitForTimeout(1200); console.log("workshop:", await status());
+await page.screenshot({ path: "/tmp/shots/workshops.png", fullPage: true });
+console.log(errors.length ? "ERRORS\n" + errors.join("\n") : "no page errors");
+await browser.close();

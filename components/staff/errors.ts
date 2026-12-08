@@ -27,6 +27,10 @@ const MSG: Record<string, string> = {
   invalid_adults: "Revisa la cantidad de adultos.",
   reservations_disabled: "Las reservaciones están desactivadas en Configuración.",
   block_owned_by_event: "Este bloqueo pertenece a un evento. Cámbialo desde el evento.",
+  event_conflict: "Hay reservas u otros eventos en ese horario. Resuélvelos antes de confirmar.",
+  refund_exceeds_paid: "El reembolso supera lo pagado.",
+  invalid_amount: "Monto inválido.",
+  end_before_start: "La fecha final debe ser posterior a la inicial.",
   booking_type_inactive: "Ese tipo de reserva está inactivo.",
 };
 export function staffError(code?: string): string {
