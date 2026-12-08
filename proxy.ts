@@ -9,7 +9,11 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (STAFF.test(pathname)) {
     // Staff areas: refresh Supabase auth cookies when Supabase is configured.
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_DEMO_MODE !== "true") {
+    const demoFlag = process.env.NEXT_PUBLIC_DEMO_MODE;
+    const stage = process.env.NIDO_ENV ?? "local";
+    const demo = demoFlag ? demoFlag === "true" || demoFlag === "1"
+      : !process.env.DATABASE_URL && (stage === "local" || stage === "demo");
+    if (process.env.NEXT_PUBLIC_SUPABASE_URL && !demo) {
       const { refreshSupabaseSession } = await import("./lib/supabase/proxy");
       return refreshSupabaseSession(request);
     }

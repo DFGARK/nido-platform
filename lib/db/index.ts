@@ -23,7 +23,7 @@ async function init(): Promise<Driver> {
     return d;
   }
   if (!env.demoMode) {
-    throw new Error("No DATABASE_URL configured. Set NEXT_PUBLIC_DEMO_MODE=true to use the local demo database.");
+    throw new Error("No DATABASE_URL configured. Set DATABASE_URL, or run locally with NEXT_PUBLIC_DEMO_MODE=true (default when NIDO_ENV is local).");
   }
   const d = await createPgliteDriver(path.resolve(/*turbopackIgnore: true*/ process.cwd(), env.pgliteDir));
   await migrate(d, { shim: true });

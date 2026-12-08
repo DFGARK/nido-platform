@@ -6,12 +6,24 @@ import "server-only";
  * can never be enabled there.
  */
 const truthy = (v: string | undefined) => v === "1" || v === "true";
+const stage = (process.env.NIDO_ENV ?? "local") as "local" | "demo" | "staging" | "production";
+
+/**
+ * Demo mode: explicit NEXT_PUBLIC_DEMO_MODE wins. When it is not set, a local/demo checkout without
+ * DATABASE_URL runs the demo so that `pnpm install && pnpm dev` works with no configuration.
+ * Staging and production never fall back to demo.
+ */
+function resolveDemoMode(): boolean {
+  const v = process.env.NEXT_PUBLIC_DEMO_MODE;
+  if (v !== undefined && v !== "") return truthy(v);
+  return !process.env.DATABASE_URL && (stage === "local" || stage === "demo");
+}
 
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   /** deployment stage: local | demo | staging | production */
-  stage: (process.env.NIDO_ENV ?? "local") as "local" | "demo" | "staging" | "production",
-  demoMode: truthy(process.env.NEXT_PUBLIC_DEMO_MODE),
+  stage,
+  demoMode: resolveDemoMode(),
   databaseUrl: process.env.DATABASE_URL || undefined,
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL || undefined,
   supabasePublishableKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || undefined,
