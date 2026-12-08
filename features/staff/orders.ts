@@ -15,7 +15,7 @@ export interface BoardOrder {
 export async function activeOrders(ctx: DbContext, businessId: string, opts: { statuses?: string[]; sinceHours?: number } = {}): Promise<BoardOrder[]> {
   const statuses = opts.statuses ?? ["pending_acceptance", "new", "accepted", "in_preparation", "ready"];
   return query<BoardOrder>(ctx, `
-    select o.id, o.code, o.status, o.source, t.label as table_label, o.notes, o.created_at, o.accepted_at, o.ready_at, o.total_cents, o.payment_status,
+    select o.id, o.code, o.status, o.source, case when t.kind = 'counter' then null else t.label end as table_label, o.notes, o.created_at, o.accepted_at, o.ready_at, o.total_cents, o.payment_status,
       coalesce((select jsonb_agg(jsonb_build_object('id', i.id, 'order_id', i.order_id, 'name', i.name_snapshot, 'quantity', i.quantity,
         'notes', i.notes, 'status', i.status, 'station_key', st.key, 'created_at', i.created_at, 'started_at', i.started_at, 'ready_at', i.ready_at,
         'cancel_reason', i.cancel_reason,

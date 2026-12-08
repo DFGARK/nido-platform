@@ -25,6 +25,9 @@ export async function createPgliteDriver(dataDir: string): Promise<Driver> {
 export async function createPgDriver(connectionString: string): Promise<Driver> {
   const pg = await import("pg");
   const Pool = pg.default?.Pool ?? (pg as unknown as { Pool: typeof import("pg").Pool }).Pool;
+  const types = pg.default?.types ?? (pg as unknown as { types: typeof import("pg").types }).types;
+  // Money is stored as bigint cents; parse int8 as number like PGlite does (amounts stay far below 2^53).
+  types.setTypeParser(20, (v: string) => { const n = Number(v); return Number.isSafeInteger(n) ? n : v; });
   const pool = new Pool({
     connectionString,
     max: Number(process.env.DATABASE_POOL_MAX ?? 5),
