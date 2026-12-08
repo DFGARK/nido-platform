@@ -10,7 +10,7 @@ export interface ServiceRequest { id: string; kind: string; created_at: string; 
 
 export async function serviceTables(ctx: DbContext, businessId: string): Promise<ServiceTable[]> {
   return query<ServiceTable>(ctx, `
-    select t.id, t.label, t.capacity, t.service_status, t.grid_x, t.grid_y, a.name as area, t.public_token,
+    select t.id, t.label, t.capacity, t.service_status, t.grid_x, t.grid_y, a.name->>'es' as area, t.public_token,
       (select jsonb_build_object('id', s.id, 'access_code', s.access_code, 'opened_at', s.opened_at, 'guests', s.guests,
          'require_first_approval', s.require_first_approval, 'first_order_approved', s.first_order_approved,
          'total_cents', coalesce(sum(o.total_cents) filter (where o.status <> 'cancelled'), 0),

@@ -1,0 +1,5 @@
+"use client";
+import { Button } from "@/components/ui/Button";
+export function PrintButton({ label = "Imprimir" }: { label?: string }) {
+  return <Button onClick={() => window.print()}>{label}</Button>;
+}
