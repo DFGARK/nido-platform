@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | `NIDO_ENV` | servidor | sí | `local`, `demo`, `staging`, `production`. Con `production` el modo demo no arranca. |
 | `NEXT_PUBLIC_SITE_URL` | servidor y navegador | sí | URL pública; se usa en QR, sitemap, metadatos y enlaces. |
-| `NEXT_PUBLIC_DEMO_MODE` | servidor y navegador | no | `true` = PGlite + datos ficticios + accesos de demostración. |
+| `NEXT_PUBLIC_DEMO_MODE` | servidor | no | `true` = PGlite + datos ficticios + accesos de demostración. Sin definir: activo en local/demo si no hay `DATABASE_URL`; nunca en staging/producción. |
 | `NIDO_PGLITE_DIR` | servidor | no | Carpeta de la base de demostración (por defecto `.data/pglite`). |
 | `DATABASE_URL` | servidor | producción | Conexión PostgreSQL. Con Supabase: conexión directa o *session pooler* (puerto 5432), necesaria para `LISTEN`. |
 | `DATABASE_POOL_MAX` | servidor | no | Conexiones del pool (por defecto 5). |

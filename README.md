@@ -34,20 +34,38 @@ administración "Nido Business".
 - Opcional: PostgreSQL 16 para las pruebas de concurrencia
 - Opcional: Google Chrome o los navegadores de Playwright para las pruebas e2e
 
-## Instalación
+## Instalación y uso local
 
-```bash
+No hace falta configurar nada: sin `DATABASE_URL`, el proyecto arranca en **modo demostración** con su propia
+base de datos local.
+
+**Windows (PowerShell)**
+
+```powershell
+node -v                      # debe ser 20 o superior (https://nodejs.org)
+npm install -g pnpm          # una sola vez
+cd C:\ruta\a\nido-platform
 pnpm install
-cp .env.example .env.local   # el valor por defecto ya usa el modo demostración
 pnpm dev
 ```
 
-Abre http://localhost:3000/es. La primera vez se crea la base de demostración en `.data/pglite`
-(migraciones + datos ficticios), lo que tarda unos segundos.
+**macOS / Linux**
+
+```bash
+corepack enable              # o: npm install -g pnpm
+pnpm install
+pnpm dev
+```
+
+Abre http://localhost:3000/es. La primera carga tarda unos segundos porque crea la base de demostración
+en la carpeta `.data/pglite` (migraciones + datos ficticios). El personal entra en http://localhost:3000/login.
+
+Si ves "No DATABASE_URL configured", revisa que no exista un `.env.local` con `NIDO_ENV=production` o
+`NEXT_PUBLIC_DEMO_MODE=false`; para la demo puedes borrar ese archivo o copiar `.env.example`.
 
 ## Modo demostración
 
-Con `NEXT_PUBLIC_DEMO_MODE=true`:
+Activo por defecto en local cuando no hay `DATABASE_URL` (o con `NEXT_PUBLIC_DEMO_MODE=true`):
 
 - Todos los datos son ficticios y se identifican como tales (aviso en el sitio, prefijo "Demo" en nombres).
   Los teléfonos, dirección, horarios y precios reales del negocio **no** están cargados.
