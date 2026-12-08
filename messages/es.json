@@ -278,7 +278,7 @@
     "submitting": "Registrando…",
     "successTitle": "Solicitud registrada",
     "successBody": "Tu código es {code}. La solicitud queda pendiente hasta que el equipo de Nido la confirme.",
-    "holdNote": "Reservamos tu cupo temporalmente hasta las {time}.",
+    "holdNote": "Reservamos tu cupo temporalmente hasta las {time}",
     "continueWhatsApp": "Continuar por WhatsApp",
     "whatsAppMissing": "El número de WhatsApp aún no está configurado. El equipo verá tu solicitud en el sistema.",
     "whatsAppNote": "Abrir WhatsApp no envía el mensaje automáticamente: confirma el envío en la aplicación.",

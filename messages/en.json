@@ -278,7 +278,7 @@
     "submitting": "Saving…",
     "successTitle": "Request saved",
     "successBody": "Your code is {code}. The request stays pending until the Nido team confirms it.",
-    "holdNote": "We're holding your spot until {time}.",
+    "holdNote": "We're holding your spot until {time}",
     "continueWhatsApp": "Continue on WhatsApp",
     "whatsAppMissing": "The WhatsApp number isn't configured yet. The team will see your request in the system.",
     "whatsAppNote": "Opening WhatsApp doesn't send the message automatically: confirm sending in the app.",
